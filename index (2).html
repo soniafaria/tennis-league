@@ -1496,7 +1496,18 @@
       function obterDataFinal(datas) {
         if (!datas) return null;
         const partes = datas.split(/\s+a\s+/i);
-        const final = (partes[partes.length - 1] || "").trim();
+        return converterData(partes[partes.length - 1]);
+      }
+
+      // "DD/MM a DD/MM" -> Date da data inicial (ou null se inválida)
+      function obterDataInicial(datas) {
+        if (!datas) return null;
+        return converterData(datas.split(/\s+a\s+/i)[0]);
+      }
+
+      // "DD/MM" -> Date dentro da época atual
+      function converterData(texto) {
+        const final = (texto || "").trim();
         const m = final.match(/^(\d{1,2})\/(\d{1,2})/);
         if (!m) return null;
         const dia = parseInt(m[1], 10);
@@ -1979,23 +1990,22 @@
           });
 
           // Determinar status
-          if (jornada.totalJogosNaoFolga === 0) {
-            // Jornada só tem jogos de folga (caso especial)
-            jornada.status = "completa";
-          } else if (
-            jornada.jogosNaoFolgaCompletos === jornada.totalJogosNaoFolga
-          ) {
-            // Todos os jogos não-folga estão completos
-            jornada.status = "completa";
-            jornada.completa = true;
-          } else if (jornada.jogosNaoFolgaCompletos > 0) {
-            // Pelo menos um jogo não-folga está completo, mas não todos
+          // "A Decorrer" depende apenas da data atual: hoje está entre a
+          // data inicial e a data final da jornada (inclusive).
+          const hoje = hojeSemHoras();
+          const inicio = obterDataInicial(jornada.data);
+          const fim = obterDataFinal(jornada.data);
+          const aDecorrer = inicio && fim && hoje >= inicio && hoje <= fim;
+
+          jornada.completa =
+            jornada.jogosNaoFolgaCompletos === jornada.totalJogosNaoFolga;
+
+          if (aDecorrer) {
             jornada.status = "em-andamento";
-            jornada.completa = false;
+          } else if (jornada.completa) {
+            jornada.status = "completa";
           } else {
-            // Nenhum jogo não-folga está completo (jornada ainda não começou)
             jornada.status = "incompleta";
-            jornada.completa = false;
           }
         });
       }
