@@ -150,23 +150,36 @@
         transform: skewX(-20deg);
       }
 
-      .logo-graphic {
+      .hero-title {
         position: relative;
         z-index: 2;
-        display: inline-block;
-        background: var(--white);
-        padding: 14px 26px;
-        border-radius: 26px;
-        box-shadow: 0 16px 30px -14px rgba(0, 0, 0, 0.45);
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 0.95;
+        text-transform: uppercase;
       }
 
-      .logo-image {
-        display: block;
-        max-width: 100%;
-        max-height: 150px;
-        width: auto;
-        height: auto;
-        object-fit: contain;
+      .hero-title-main {
+        font-size: clamp(2.6rem, 7vw, 4.6rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--white);
+        text-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+      }
+
+      .hero-title-accent {
+        margin-top: 12px;
+        padding: 6px 22px 8px;
+        border-radius: 999px;
+        background: var(--ball);
+        color: var(--teal-900);
+        font-size: clamp(1rem, 2.4vw, 1.5rem);
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        padding-left: calc(22px + 0.32em);
+        box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.45);
       }
 
       .hero-tagline {
@@ -909,8 +922,8 @@
           width: 5px;
         }
 
-        .logo-image {
-          max-height: 110px;
+        .hero-title-main {
+          font-size: 2.3rem;
         }
 
         .section-title {
@@ -1062,13 +1075,10 @@
       <div class="app-header">
         <div class="hero-stripes" aria-hidden="true"><span></span><span></span></div>
         <span class="hero-ball" aria-hidden="true"></span>
-        <div class="logo-graphic">
-          <img
-            src="https://i.imgur.com/Qh5ZGOW.png"
-            alt="Grand Slam Feminino"
-            class="logo-image"
-          />
-        </div>
+        <h1 class="hero-title">
+          <span class="hero-title-main">Grand Slam</span>
+          <span class="hero-title-accent">Feminino</span>
+        </h1>
         <p class="hero-tagline">Classificação &amp; Jornadas</p>
       </div>
 
