@@ -254,15 +254,33 @@
         box-shadow: var(--shadow-sm);
       }
 
-      .spinner {
+      /* Bola de ténis a saltitar */
+      .bounce-stage {
         position: relative;
+        width: 120px;
+        height: 150px;
+        margin: 0 auto 28px;
+      }
+
+      .ball-bounce {
+        position: absolute;
+        left: 50%;
+        bottom: 14px;
         width: 64px;
         height: 64px;
-        margin: 0 auto 36px;
+        margin-left: -32px;
+        transform-origin: 50% 100%;
+        animation: ballBounce 1s infinite;
+      }
+
+      .spinner {
+        position: relative;
+        width: 100%;
+        height: 100%;
         border-radius: 50%;
         overflow: hidden;
         background: radial-gradient(circle at 34% 30%, #f1fd8a 0%, var(--ball) 45%, #b9cf22 100%);
-        animation: ballBounce 0.9s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+        animation: spin 1.6s linear infinite;
       }
 
       .spinner::before,
@@ -284,12 +302,57 @@
         left: 66%;
       }
 
+      .ball-shadow {
+        position: absolute;
+        left: 50%;
+        bottom: 6px;
+        width: 60px;
+        height: 12px;
+        margin-left: -30px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(8, 64, 60, 0.35) 0%, rgba(8, 64, 60, 0) 70%);
+        animation: ballShadow 1s infinite;
+      }
+
+      /* cai com gravidade, achata no chão e volta a subir */
       @keyframes ballBounce {
-        from {
-          transform: translateY(-18px) rotate(0deg);
+        0% {
+          transform: translateY(-80px) scale(1, 1);
+          animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
         }
-        to {
-          transform: translateY(10px) rotate(180deg);
+        46% {
+          transform: translateY(0) scale(1, 1);
+          animation-timing-function: ease-out;
+        }
+        52% {
+          transform: translateY(0) scale(1.18, 0.8);
+          animation-timing-function: ease-in;
+        }
+        58% {
+          transform: translateY(0) scale(0.95, 1.06);
+          animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+        }
+        100% {
+          transform: translateY(-80px) scale(1, 1);
+        }
+      }
+
+      @keyframes ballShadow {
+        0%,
+        100% {
+          transform: scale(0.45);
+          opacity: 0.45;
+          animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+        }
+        46%,
+        58% {
+          transform: scale(1);
+          opacity: 1;
+          animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1);
+        }
+        52% {
+          transform: scale(1.15, 1);
+          opacity: 1;
         }
       }
 
@@ -1086,7 +1149,10 @@
         <!-- Página de Carregamento -->
         <div id="loadingPage" class="page active">
           <div class="loading-screen">
-            <div class="spinner"></div>
+            <div class="bounce-stage" aria-hidden="true">
+              <div class="ball-bounce"><div class="spinner"></div></div>
+              <div class="ball-shadow"></div>
+            </div>
             <div class="loading-text">A carregar dados do Grand Slam...</div>
             <div class="loading-text" id="statusText">
               A conectar ao Google Sheets
